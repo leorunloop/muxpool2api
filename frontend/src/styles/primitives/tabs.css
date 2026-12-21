@@ -1,0 +1,59 @@
+/* 全项目统一 Tab 规范：纯文字 + 浅凹槽轨道 + 白色浮起激活胶囊（28px 高，与输入框/下拉框齐平）。 */
+@layer components {
+  .mp-tabs,
+  .mp-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    max-width: 100%;
+    padding: 2px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mp-tabs::-webkit-scrollbar,
+  .mp-seg::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mp-tab,
+  .mp-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .mp-tab:hover,
+  .mp-seg-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .mp-tab.is-muted,
+  .mp-seg-btn.is-muted {
+    color: var(--text-faint);
+  }
+
+  .mp-tab.is-active,
+  .mp-seg-btn.is-active {
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-xs);
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+}

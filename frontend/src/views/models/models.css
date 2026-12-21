@@ -1,0 +1,214 @@
+.mx-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 24px 18px;
+}
+
+/* 上层：渠道切换 + 4 栏 KPI */
+.mx-summary {
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.mx-channel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mx-channel-bar > .mp-tabs {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.mx-channel-meta {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mx-runtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.mx-runtime-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--emerald);
+}
+
+.mx-runtime.is-warn {
+  border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+  color: var(--amber);
+}
+
+.mx-runtime.is-warn .mx-runtime-dot {
+  background: var(--amber);
+}
+
+.mx-runtime.is-off {
+  border-color: var(--border-subtle);
+  background: var(--bg-sunken);
+  color: var(--text-faint);
+}
+
+.mx-runtime.is-off .mx-runtime-dot {
+  background: var(--text-faint);
+}
+
+.mx-catalog-note {
+  color: var(--text-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.mx-search {
+  position: relative;
+  width: 240px;
+}
+
+.mx-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.mx-clear:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.mx-view-switch {
+  display: inline-flex;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--bg-sunken);
+}
+
+.mx-view-btn {
+  display: grid;
+  width: 28px;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mx-view-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.mx-error {
+  color: var(--red);
+}
+
+.mx-skeleton {
+  padding: 14px;
+}
+
+@media (max-width: 920px) {
+  .mx-page {
+    padding: 12px 16px 14px;
+  }
+}
+
+/* 页结构：工具行右组、搜索框定宽、厂商下拉不占满、面板撑满 */
+.mx-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mx-search .mp-input {
+  width: 100%;
+  padding: 0 26px;
+}
+
+.mp-panel-col {
+  flex: 1;
+}
+
+/* KPI 值内的分隔斜杠（页内原子） */
+.mp-metric-sep {
+  padding: 0 4px;
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+
+/* 表格空状态与搜索图标 */
+.mp-table-state-card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.mx-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 13px;
+  height: 13px;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  pointer-events: none;
+}

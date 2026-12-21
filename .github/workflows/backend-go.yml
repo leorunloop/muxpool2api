@@ -1,0 +1,102 @@
+name: backend-go
+
+# Go 后端 + 内嵌前端的 CI 门禁：静态检查、竞态测试与多平台静态编译。
+# 触发路径覆盖 backend/**、frontend/**、mise.toml 与工作流本身：前端会内嵌进
+# 单二进制，前端改动也必须重新验证；mise.toml 变更要重新校验工具链版本。
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "mise.toml"
+      - "backend/Makefile"
+      - ".github/workflows/backend-go.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "mise.toml"
+      - "backend/Makefile"
+      - ".github/workflows/backend-go.yml"
+
+concurrency:
+  group: backend-go-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: gofmt + go vet + golangci-lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with:
+          cache: true
+      - name: gofmt
+        run: |
+          fmt_out="$(mise exec -- gofmt -l internal cmd)"
+          if [ -n "$fmt_out" ]; then
+            echo "::error::gofmt 需要格式化以下文件："
+            echo "$fmt_out"
+            exit 1
+          fi
+      - name: go vet
+        run: mise exec -- go vet ./...
+      - name: golangci-lint
+        run: mise exec -- golangci-lint run ./...
+
+  test:
+    name: go test -race
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with:
+          cache: true
+      - run: mise exec -- go test -race -count=1 ./...
+
+  cross-build:
+    name: cross-compile (5 targets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [lint]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with:
+          cache: true
+      # 1) 先构建前端并同步到 backend/webui/dist，供 //go:embed 打包进单二进制。
+      - name: build embedded frontend
+        run: |
+          set -euo pipefail
+          corepack enable
+          corepack prepare pnpm@10.34.5 --activate
+          make -C backend sync-webui
+      # 2) 多平台 CGO_ENABLED=0 静态编译（覆盖发布矩阵全部 5 个目标）。
+      - name: cross compile
+        run: |
+          set -euo pipefail
+          VER="$(sed -n 's/^var Version = "\(.*\)"$/\1/p' backend/internal/updater/version.go)"
+          mkdir -p /tmp/out
+          for target in darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64; do
+            goos="${target%/*}"; goarch="${target#*/}"
+            out="/tmp/out/muxpool2api-${goos}-${goarch}"
+            [ "$goos" = windows ] && out="${out}.exe"
+            echo "== build ${goos}/${goarch} -> ${out}"
+            ( cd backend && CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
+                mise exec -- go build -trimpath \
+                  -ldflags="-s -w -X muxpool2api/backend/internal/updater.Version=${VER}" \
+                  -o "$out" ./cmd/muxpool2api )
+            ls -lh "$out"
+          done

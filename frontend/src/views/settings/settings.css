@@ -1,0 +1,124 @@
+/* /settings —— 一屏锁高：顶部横向 Tab 栏 + 下方内容区，内部统一 .sx-card */
+.sx-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px 24px 18px;
+}
+
+/* ---------------------------------------------------------------- 顶部 Tab 栏 */
+.sx-tabbar {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.sx-tabbar-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.sx-tabbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sx-tabbar-actions .mp-btn.is-primary {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--accent-ink-fg);
+}
+
+.sx-tabbar-actions .mp-btn.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-ink) 88%, var(--bg-surface));
+}
+
+.sx-dirty-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--amber) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 内容区 */
+.sx-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+@keyframes sx-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------------------------------------------------------------- 窄屏 */
+@media (max-width: 1100px) {
+  .sx-stat-grid.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .sx-page {
+    padding: 12px 14px 14px;
+  }
+
+  .sx-tabbar-hint {
+    display: none;
+  }
+
+  .sx-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-stat-grid.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sx-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  .sx-limit-head,
+  .sx-limit-row {
+    grid-template-columns: minmax(0, 1fr) 72px 72px 72px;
+  }
+}
+
+@media (max-width: 860px) {
+  .sx-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+

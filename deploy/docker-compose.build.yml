@@ -1,0 +1,22 @@
+# 本地源码构建（开发者 / 修改代码测试用）：
+#   docker compose -f deploy/docker-compose.build.yml up -d --build
+#
+# 三阶段构建：Node 构建前端 -> Go 静态编译单二进制 -> Alpine 精简运行层。
+services:
+  muxpool2api:
+    build:
+      context: ..
+    image: muxpool2api:local
+    container_name: muxpool2api
+    restart: unless-stopped
+    ports:
+      - "8790:8790"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8790
+      # - API_KEY=your_secret_key
+      - TZ=Asia/Shanghai
+      # - GOMEMLIMIT=128MiB
+    volumes:
+      - ../accounts:/app/accounts
+      - ../usage:/app/usage

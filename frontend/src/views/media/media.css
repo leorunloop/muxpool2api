@@ -1,0 +1,409 @@
+/* /media —— 一屏锁高：KPI 条 + 可折叠左侧配置卡片 + 右侧 3-Tab 工作区 */
+.md-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px 24px 18px;
+}
+
+/* ---------------------------------------------------------------- 布局 */
+.md-grid {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.md-config-shell {
+  flex: 0 0 auto;
+  width: 0;
+  height: 100%;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-10px);
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.md-config-shell.is-open {
+  width: 348px;
+  margin-right: 12px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.md-config {
+  width: 348px;
+  height: 100%;
+}
+
+.md-workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.md-workspace-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.md-tab-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.md-tab-count {
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.md-tab-count.is-active-badge {
+  background: color-mix(in srgb, var(--emerald) 16%, transparent);
+  color: var(--emerald);
+}
+
+.md-dirty-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--amber);
+}
+
+/* ---------------------------------------------------------------- 表单 */
+.md-config .md-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.md-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.md-hint {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.md-error {
+  font-size: 11px;
+  color: var(--red);
+}
+
+.md-note {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-sunken);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.md-save-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.md-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.is-spinning {
+  animation: md-spin 0.9s linear infinite;
+}
+
+@keyframes md-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------- 表格 */
+.md-model-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.md-model-id-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.md-model-id-btn:hover {
+  color: var(--text-primary);
+}
+
+.md-copy-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.md-model-id-btn:hover .md-copy-icon,
+.md-model-id-btn:focus-visible .md-copy-icon {
+  opacity: 0.85;
+}
+
+.md-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.md-empty-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.md-nowrap {
+  white-space: nowrap;
+}
+
+.md-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-faint {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.md-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.md-badge.is-channel {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.md-badge.is-ok,
+.md-badge.is-completed {
+  background: color-mix(in srgb, var(--emerald) 14%, transparent);
+  color: var(--emerald);
+}
+
+.md-badge.is-off {
+  background: var(--bg-subtle);
+  color: var(--text-faint);
+}
+
+.md-badge.is-tag {
+  margin: 0 3px 3px 0;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+.md-badge.is-queued,
+.md-badge.is-pending {
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  color: var(--amber);
+}
+
+.md-badge.is-in_progress,
+.md-badge.is-running {
+  background: color-mix(in srgb, var(--accent-ink) 14%, transparent);
+  color: var(--accent-ink);
+}
+
+.md-badge.is-failed {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: var(--red);
+}
+
+.md-badge.is-canceled,
+.md-badge.is-cancelled {
+  background: var(--bg-subtle);
+  color: var(--text-faint);
+}
+
+.md-error-line {
+  max-width: 240px;
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--red);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.md-link > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.md-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .md-grid {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .md-config-shell {
+    width: 100%;
+    height: auto;
+    max-height: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    transform: translateY(-8px);
+    transition:
+      max-height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-bottom 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease,
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .md-config-shell.is-open {
+    width: 100%;
+    max-height: 760px;
+    margin-right: 0;
+    margin-bottom: 12px;
+    transform: translateY(0);
+  }
+
+  .md-config {
+    width: 100%;
+    height: auto;
+  }
+
+  .md-workspace {
+    min-height: 460px;
+  }
+}
+
+/* ---------------------------------------------------------------- 视频预览 */
+.md-task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.md-modal-body {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-sunken);
+}
+
+.md-video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 6px;
+  background: var(--bg-surface);
+}
+
+/* 页面级差异：KPI 独立白底边框卡片（对齐后台任务页）、按钮字重更轻、ghost 更紧凑 */
+.md-kpi {
+  padding: 13px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.md-kpi > .mp-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.md-btn {
+  font-weight: 400;
+}
+
+.md-btn.is-ghost {
+  height: 24px;
+  padding: 0 8px;
+}
+
+.md-empty {
+  min-height: 180px;
+}
+
+.md-kpi-grid {
+  gap: 12px;
+}
+
+.md-card {
+  min-height: 0;
+}
+
+.md-card-head {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.md-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}

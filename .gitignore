@@ -1,0 +1,93 @@
+# 核心机密数据（千万不能上传到公共仓库）
+accounts/*.json
+accounts/*.jsonl
+accounts/*.key
+accounts/agent-backups/
+# 所有渠道账号目录（codearts / quwork / trae / doubaowork / …）一律不入库
+accounts/*/
+!accounts/README.txt
+
+# 运行时日志和用量统计
+usage/*.jsonl
+usage/*.json
+usage/*.sqlite3
+usage/*.sqlite3-journal
+usage/*.sqlite3-wal
+usage/*.sqlite3-shm
+!usage/README.txt
+usage/*.bak*
+usage/11-128-dumps/
+
+# 运行时模型目录落盘缓存（上游 /v3/config 成功响应的副本，重启后作兜底；删除安全）
+catalog/*.json
+catalog/*.tmp
+!catalog/README.txt
+
+# 媒体产物（生图的临时文件、生视频的 mp4 与任务表；删除安全，只是丢了历史）
+media/out/
+media/*.json
+media/*.json.tmp
+# 生视频产物（mp4 是运行时资产，不进仓库；tasks.json 已单独忽略）
+media/*.mp4
+
+# 运行时日志文件
+logs/
+
+# 本地测试/CI 日志输出
+suite-logs/
+
+# 前端源码与构建产物（Vue 3 + TypeScript + Vite：源码入库，依赖与产物不入库）
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/*.tsbuildinfo
+node_modules/
+
+# 本地打包压缩产物（单二进制发布产物只通过 Release 发布）
+*.zip
+
+# 发布打包产物（release 工作流与 wrt/ 脚本的输出，只该出现在 Release 资产里）
+dist/
+.sdk-cache/
+wrt/ipk/
+wrt/apk/
+# build-apk.sh 把 Go 二进制暂存进包目录再拷给 SDK，这是构建中间产物
+wrt/openwrt/muxpool2api/files/usr/lib/
+
+# 项目隔离测试环境
+.venv/
+.playwright-browsers/
+.test-artifacts/
+.pytest_cache/
+
+# Python 编译缓存（仅历史残留清理用，项目已不含 Python 运行时）
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.codebuddy/
+
+# Local Docker Compose override
+docker-compose.override.yml
+
+# Go 后端构建产物（backend/ 工作区）
+backend/bin/
+backend/dist/
+
+# backend/webui/dist 是 //go:embed 的前端产物占位目录，必须入库；
+# 上面的通用 dist/ 规则会误伤它，这里显式放行目录本身，但只允许 .gitkeep 入库，
+# 其余文件都是构建期从 frontend/dist 同步进来的产物，绝不能提交进 Git。
+!backend/webui/dist/
+backend/webui/dist/*
+!backend/webui/dist/.gitkeep
+usage/*.lock
+
+# 前端调试截图产物
+frontend/.artifacts/

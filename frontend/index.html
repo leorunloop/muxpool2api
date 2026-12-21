@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-cn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>muxpool2api 控制台</title>
+    <script>
+      // 防首屏闪烁：Vue 挂载前同步切换 html.dark，读取的键与 useColorMode 一致
+      ;(function () {
+        try {
+          var key = 'muxpool2api:color-mode'
+          var saved = window.localStorage.getItem(key)
+          var mode = saved === 'dark' || saved === 'light' ? saved : null
+          if (!mode) {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+          }
+          var dark = mode === 'dark'
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        }
+        catch (error) {
+          void error
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+/* 账号池页面骨架：只保留栅格、页面内边距与这一页独有的提示条。
+   面板 / 指标 / 页脚的通用外观见 styles/primitives/。 */
+.ap-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 24px 18px;
+}
+
+/* 汇总条的标题行比通用面板头略高、左右更宽 */
+.ap-summary-header {
+  padding: 9px 18px
+}
+
+.ap-metrics {
+  grid-template-columns: 1.3fr 1fr 1fr 1.1fr
+}
+
+.ap-panel {
+  flex: 1;
+}
+
+.ap-warn-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 18px;
+  background: color-mix(in srgb, var(--amber) 10%, var(--bg-surface));
+  border-top: 1px solid color-mix(in srgb, var(--amber) 24%, var(--border-subtle));
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.ap-clear-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .ap-page {
+    padding: 12px 16px;
+  }
+
+  .ap-metrics {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .ap-metric:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ap-metric:nth-child(4) {
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+
+/* 页脚与顶部面板修饰 */
+.ap-foot {
+  gap: 10px;
+}
+
+.ap-upper-panel {
+  min-height: 0;
+}
+
+.ap-foot-left,
+.ap-foot-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ap-foot-muted {
+  color: var(--text-muted);
+}
+
+.ap-foot-error {
+  color: var(--red);
+}
+
+.ap-foot-sep {
+  color: var(--border-strong);
+}
+
+.ap-foot-test {
+  color: var(--text-secondary);
+}
+
+.ap-foot-test strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ap-foot-test strong.is-ok {
+  color: var(--emerald);
+}
+
+.ap-foot-test strong.is-fail {
+  color: var(--red);
+}
+
+.ap-foot-link {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+.ap-foot-link:hover {
+  background: var(--bg-hover);
+}
+
+.ap-foot-link.is-muted {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.ap-foot-link.is-muted:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}

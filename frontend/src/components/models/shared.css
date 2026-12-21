@@ -1,0 +1,251 @@
+/* 模型页共享视觉原语：表格、卡片、对话抽屉共用，避免三处重复定义。 */
+
+.mx-model-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mx-model-id {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mx-model-id:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mx-model-sub {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mx-sep {
+  margin: 0 4px;
+  color: var(--border-strong);
+}
+
+.mx-credit {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mx-credit.is-free {
+  border-color: color-mix(in srgb, var(--emerald) 22%, transparent);
+  background: color-mix(in srgb, var(--emerald) 10%, transparent);
+  color: var(--emerald);
+}
+
+.mx-credit.is-low {
+  border-color: color-mix(in srgb, var(--amber) 24%, transparent);
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  color: var(--amber);
+}
+
+.mx-credit.is-standard {
+  border-color: var(--border-subtle);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+.mx-credit.is-missing {
+  color: var(--text-faint);
+}
+
+.mx-caps,
+.mx-efforts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.mx-cap {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.mx-cap.is-reasoning {
+  border-color: color-mix(in srgb, var(--amber) 22%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+  color: var(--amber);
+}
+
+.mx-cap.is-vision {
+  border-color: color-mix(in srgb, var(--emerald) 22%, transparent);
+  background: color-mix(in srgb, var(--emerald) 8%, transparent);
+  color: var(--emerald);
+}
+
+.mx-model-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.mx-channel-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mx-disabled-accounts {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.mx-disabled-accounts.is-warning {
+  border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+  background: color-mix(in srgb, var(--amber) 9%, transparent);
+  color: var(--amber);
+}
+
+.mx-effort {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-effort);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.mx-copy {
+  display: grid;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s ease, background 0.1s ease, color 0.1s ease;
+}
+
+.mx-copy:hover,
+.mx-copy:focus-visible {
+  opacity: 1;
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+
+.mx-copy:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.mx-copy.is-copied {
+  opacity: 1;
+  color: var(--emerald);
+}
+
+@media (hover: none) {
+  .mx-copy {
+    opacity: 1;
+  }
+}
+
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+
+.mx-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.mx-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.mx-btn.is-primary {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--accent-ink-fg);
+}
+
+.mx-btn.is-primary:hover:not(:disabled) {
+  border-color: var(--text-strong);
+  background: var(--text-strong);
+}
+
+.mx-btn.is-danger {
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+  background: color-mix(in srgb, var(--red) 5%, transparent);
+  color: var(--red);
+}
+
+.mx-btn.is-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+}
+
+.mx-btn.is-icon {
+  width: 26px;
+  padding: 0;
+}

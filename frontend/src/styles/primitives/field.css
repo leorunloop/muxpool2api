@@ -1,0 +1,78 @@
+/* 输入与下拉：28px 高、6px 圆角、focus 用 ink 环。 */
+@layer components {
+  .mp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .mp-field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .mp-input {
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    padding: 0 9px;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    outline: none;
+    background: var(--bg-surface);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-primary);
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .mp-input::placeholder {
+    color: var(--text-faint);
+  }
+
+  .mp-input:hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+
+  .mp-input:focus {
+    border-color: var(--accent-ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-ink) 12%, transparent);
+  }
+
+  .mp-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .mp-input.is-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .mp-input.is-invalid {
+    border-color: var(--red);
+  }
+
+  .mp-input.is-sm {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .mp-input.is-sm:focus {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-ink) 18%, transparent);
+  }
+
+  .mp-field-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .mp-field-error {
+    font-size: 11px;
+    color: var(--red);
+  }
+}

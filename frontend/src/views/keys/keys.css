@@ -1,0 +1,304 @@
+/* /keys —— 一屏锁高：KPI 条 + 主卡片（工具栏 / 表格滚动 / 底栏统计） */
+.kx-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 24px 18px;
+}
+
+/* ---------------------------------------------------------------- KPI */
+.kx-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.kx-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kx-kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.kx-kpi-mono {
+  margin: 4px 0 2px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kx-kpi-sub {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kx-kpi-copy {
+  cursor: pointer;
+  text-align: left;
+}
+
+.kx-kpi-copy:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-row-hover);
+}
+
+.kx-kpi-badge {
+  padding: 1px 6px;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.kx-tab-count {
+  display: inline-grid;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--bg-badge);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kx-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kx-search {
+  position: relative;
+  width: 210px;
+}
+
+.kx-search svg {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 13px;
+  height: 13px;
+  color: var(--text-faint);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.kx-seg-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.kx-seg-btn.is-active {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.kx-btn-primary {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--accent-ink);
+  border-radius: 6px;
+  background: var(--accent-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-ink-fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kx-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.kx-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.kx-chip-muted {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.kx-empty-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.kx-empty-desc {
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ---------------------------------------------------------------- 抽屉 */
+.kx-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--text-strong) 30%, transparent);
+}
+
+.kx-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kx-drawer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.kx-drawer-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.kx-drawer-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+  padding: 16px 18px;
+}
+
+.kx-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kx-field-row .kx-input {
+  flex: 1;
+  padding-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root.dark .kx-code,
+[data-theme='dark'] .kx-code,
+:root.dark .kx-reveal-box,
+[data-theme='dark'] .kx-reveal-box {
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--text-strong);
+}
+
+:root.dark .kx-reveal-box .mp-btn,
+[data-theme='dark'] .kx-reveal-box .mp-btn {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@media (max-width: 1100px) {
+  .kx-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .kx-page {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kx-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kx-search {
+    width: 100%;
+  }
+}
+
+/* 页面级差异：KPI 头部右对齐、页脚固定 34px 行高、搜索框内图标留白 */
+.kx-kpi-head {
+  justify-content: space-between;
+}
+
+.kx-footer {
+  height: 32px;
+  padding: 0 16px;
+}
+
+.kx-search .mp-input {
+  padding-left: 26px;
+}
+
+/* 原语补齐：KPI 为独立卡片、面板撑满剩余高度、筛选下拉不占满一行 */
+.mp-metrics > .mp-metric {
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.mp-panel-col {
+  flex: 1;
+}
+
+/* 空态与可点击 KPI 卡片：空态撑满面板，<button> 需要显式继承字体与左对齐 */
+.mp-empty {
+  flex: 1;
+}
+
+.mp-metrics > button.mp-metric {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}

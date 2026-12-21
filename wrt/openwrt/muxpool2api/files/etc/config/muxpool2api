@@ -1,0 +1,32 @@
+# muxpool2api 配置（UCI）
+# 本文件由 postinst 收紧为 600 权限：里面可能有面板密码与固定 API Key。
+# 改完务必 uci commit muxpool2api 并 /etc/init.d/muxpool2api restart。
+#
+# 注意：api_key 留空时网关会在启动时自动生成高强度 Key 写入
+# /etc/muxpool2api/accounts/settings.json 并打印在日志（logread -e muxpool2api 查看）。
+# 想手动指定就写到下面；两者都不希望裸奔时务必给端口加防火墙，参见
+# https://github.com/leorunloop/muxpool2api#openwrt
+
+config main 'main'
+	# 监听地址（0.0.0.0 表示所有网卡；配了防火墙只放行内网即可）
+	option host '0.0.0.0'
+
+	# 监听端口，默认 8790（WorkBuddy 惯用端口，也方便对旧部署保持兼容）
+	option port '8790'
+
+	# 账号凭据（token/refresh_token 等）与用量日志，sysupgrade 保留
+	option accounts_dir '/etc/muxpool2api/accounts'
+	option usage_dir '/etc/muxpool2api/usage'
+
+	# 面板登录密码。**强烈建议改掉 admin**，否则同一局域网里任何人都能管理账号。
+	# 改完 uci commit muxpool2api && /etc/init.d/muxpool2api restart 生效。
+	option panel_password 'admin'
+
+	# 固定 API Key（可选）。留空则自动生成并持久化到 settings.json。
+	option api_key ''
+
+	# Go 运行时内存上限（GOMEMLIMIT）。小内存路由器别调太大。
+	option gomemlimit '48MiB'
+
+	# 是否每 2 分钟预热面板缓存（1=开，0=关）
+	option warm '1'

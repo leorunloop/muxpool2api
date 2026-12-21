@@ -1,0 +1,23 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - copyloopvar
+    - errorlint
+    - exhaustive
+    - gosec
+    - govet
+    - staticcheck
+  settings:
+    exhaustive:
+      # 显式写 default 分支也视为已穷举，避免为枚举补空分支。
+      default-signifies-exhaustive: true
+
+formatters:
+  enable:
+    - gofmt

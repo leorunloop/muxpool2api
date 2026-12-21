@@ -1,0 +1,99 @@
+#!/bin/sh
+# muxpool2api 面板缓存预热（纯 shell + HTTP 客户端，零 Python）
+#
+# 给路由器上慢接口做主动预热：登录面板、取 token，然后逐个 GET 面板里会
+# 拉全量的接口，让 Go 网关把缓存填好；用户再打开面板时几乎是秒开。
+#
+# 由 postinst 装进 cron（每 2 分钟），需在 uci 里 warm=1 才真正干活。
+# 手动执行：/usr/bin/muxpool2api-warm [--quiet]
+# 退出码：0 成功或已跳过；3 表示面板未启动/不可达（cron 静默忽略）。
+#
+# 说明：Go 网关自身有请求级的 TTL 缓存与「命中不延长 TTL」的节流契约，
+# 因此预热间隔必须显著小于 TTL，本脚本默认 2 分钟一次正好。
+
+set -u
+
+QUIET=0
+[ "${1:-}" = "--quiet" ] && QUIET=1
+say() { [ "$QUIET" = 1 ] || echo "$@"; }
+
+_host=127.0.0.1
+_port=8790
+_panel_password=''
+_warm=1
+if command -v uci >/dev/null 2>&1; then
+	_h="$(uci -q get muxpool2api.main.host 2>/dev/null)";        [ -n "$_h" ] && _host="$_h"
+	_p="$(uci -q get muxpool2api.main.port 2>/dev/null)";        [ -n "$_p" ] && _port="$_p"
+	_w="$(uci -q get muxpool2api.main.warm 2>/dev/null)";        [ -n "$_w" ] && _warm="$_w"
+	_panel_password="$(uci -q get muxpool2api.main.panel_password 2>/dev/null)"
+fi
+[ "$_warm" = "0" ] && { say "warm disabled (uci main.warm=0)"; exit 0; }
+
+# 0.0.0.0 / :: 不能拿来发请求，预热走回环。
+case "$_host" in 0.0.0.0|::) _host=127.0.0.1 ;; esac
+BASE="http://${_host}:${_port}"
+
+# HTTP 客户端能力探测：优先 curl，退 uclient-fetch，最后 busybox wget。
+if command -v curl >/dev/null 2>&1; then
+	CLIENT=curl
+elif command -v uclient-fetch >/dev/null 2>&1; then
+	CLIENT=uclient-fetch
+elif command -v wget >/dev/null 2>&1; then
+	CLIENT=wget
+else
+	say "no http client (curl/uclient-fetch/wget)"; exit 3
+fi
+
+# get <url> [extra header] -> body on stdout, 非 0 表示失败
+get() {
+	_url="$1"; _hdr="${2:-}"
+	case "$CLIENT" in
+		curl)
+			if [ -n "$_hdr" ]; then curl -fsS -m 20 -H "$_hdr" "$_url" 2>/dev/null;
+			else curl -fsS -m 20 "$_url" 2>/dev/null; fi ;;
+		uclient-fetch)
+			if [ -n "$_hdr" ]; then uclient-fetch -q -O - --timeout=20 --header "$_hdr" "$_url" 2>/dev/null;
+			else uclient-fetch -q -O - --timeout=20 "$_url" 2>/dev/null; fi ;;
+		wget)
+			if [ -n "$_hdr" ]; then wget -q -O - --timeout=20 --header "$_hdr" "$_url" 2>/dev/null;
+			else wget -q -O - --timeout=20 "$_url" 2>/dev/null; fi ;;
+	esac
+}
+
+# post_json <url> <json> -> body on stdout
+post_json() {
+	_url="$1"; _data="$2"
+	case "$CLIENT" in
+		curl) curl -fsS -m 8 -H 'Content-Type: application/json' -d "$_data" "$_url" 2>/dev/null ;;
+		uclient-fetch) uclient-fetch -q -O - --timeout=8 --header 'Content-Type: application/json' --post-data "$_data" "$_url" 2>/dev/null ;;
+		wget) wget -q -O - --timeout=8 --header 'Content-Type: application/json' --post-data "$_data" "$_url" 2>/dev/null ;;
+	esac
+}
+
+# 面板没起来就别唤醒一堆失败日志，静默退出。
+if ! get "$BASE/health" >/dev/null; then
+	say "gateway not reachable at $BASE/health"; exit 3
+fi
+
+TOKEN=''
+if [ -n "$_panel_password" ]; then
+	_body="$(post_json "$BASE/panel/login" "{\"password\":\"$_panel_password\"}")"
+	# 不装 jq：从 {"token":"...."} 里抠出 token。
+	TOKEN="$(printf '%s' "$_body" | sed -n 's/.*"token"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
+fi
+if [ -z "$TOKEN" ]; then
+	say "login failed or no password configured"; exit 3
+fi
+
+# 与面板首屏/常用页一致：状态、概览、用量、任务、智能体清单。
+ok=0; fail=0
+for ep in /panel/status /overview/accounts /overview/assets /usage /usage/accounts /usage/assets /tasks /agents/available; do
+	if get "$BASE$ep" "X-Panel-Token: $TOKEN" >/dev/null; then
+		ok=$((ok+1))
+	else
+		fail=$((fail+1))
+	fi
+done
+
+say "warm done ok=$ok fail=$fail"
+[ "$fail" -eq 0 ]

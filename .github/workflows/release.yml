@@ -1,0 +1,238 @@
+name: release
+
+# 发布门禁与产物构建（Go 单二进制时代）。
+#
+# 触发：仅 push v* 标签。
+# 安全门禁：**只创建/更新 Draft Release，绝不自动 publish**（人工点发布）。
+# 版本唯一真源：backend/internal/updater/version.go 的 `var Version`，必须与
+#   wrt/openwrt/muxpool2api/Makefile 的 PKG_VERSION、以及标签号三者严格一致。
+#
+# 产物：
+#   muxpool2api-darwin-arm64 / muxpool2api-darwin-amd64 / muxpool2api-linux-amd64 /
+#   muxpool2api-linux-arm64 / muxpool2api-windows-amd64.exe
+#   + OpenWrt .ipk（多架构）+ SHA256SUMS
+# 并在 runner 上直接启动 linux-amd64 编译产物做 /health 冒烟。
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PNPM_VERSION: "10.34.5"
+
+jobs:
+  # ---- 1. 版本号三源校验 --------------------------------------------------
+  version:
+    name: verify version sources
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          SRC_VER="$(sed -n 's/^var Version = "\(.*\)"$/\1/p' backend/internal/updater/version.go | head -n1)"
+          MK_VER="$(sed -n 's/^PKG_VERSION:=//p' wrt/openwrt/muxpool2api/Makefile | head -n1)"
+          echo "tag=$TAG  source=$SRC_VER  openwrt=$MK_VER"
+          if [ "v$SRC_VER" != "$TAG" ]; then
+            echo "::error::标签 $TAG 与 version.go（$SRC_VER）不一致"; exit 1
+          fi
+          if [ "$MK_VER" != "$SRC_VER" ]; then
+            echo "::error::OpenWrt PKG_VERSION（$MK_VER）与 version.go（$SRC_VER）不一致"; exit 1
+          fi
+          echo "version=$SRC_VER" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  # ---- 2. 发布门禁：annotated tag 且提交在 main 上 -------------------------
+  gate:
+    name: release gate
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: annotated tag on default branch
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$(git cat-file -t "$TAG")" != "tag" ]; then
+            echo "::error::发布标签 $TAG 必须是 annotated tag（git tag -a）"; exit 1
+          fi
+          git fetch origin main --depth=1 || true
+          if git rev-parse --verify origin/main >/dev/null 2>&1; then
+            if ! git merge-base --is-ancestor HEAD origin/main; then
+              echo "::error::标签提交不在 main 上，拒绝发布"; exit 1
+            fi
+          fi
+          echo "gate ok: $TAG"
+
+  # ---- 3. 构建一次前端产物，供所有构建任务复用 ----------------------------
+  frontend:
+    name: build embedded frontend
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with: { cache: true }
+      - name: pnpm build
+        run: |
+          set -euo pipefail
+          corepack enable
+          corepack prepare "pnpm@$PNPM_VERSION" --activate
+          cd frontend
+          pnpm install --frozen-lockfile
+          pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webui-dist
+          path: frontend/dist
+          retention-days: 3
+
+  # ---- 4. 五平台静态编译 + linux-amd64 冒烟 -------------------------------
+  build:
+    name: ${{ matrix.asset }}
+    needs: [version, frontend]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-14,        goos: darwin,  goarch: arm64, asset: muxpool2api-darwin-arm64 }
+          - { runner: macos-14,        goos: darwin,  goarch: amd64, asset: muxpool2api-darwin-amd64 }
+          - { runner: ubuntu-latest,   goos: linux,   goarch: amd64, asset: muxpool2api-linux-amd64, smoke: true }
+          - { runner: ubuntu-latest,   goos: linux,   goarch: arm64, asset: muxpool2api-linux-arm64 }
+          - { runner: ubuntu-latest,   goos: windows, goarch: amd64, asset: muxpool2api-windows-amd64.exe }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with: { cache: true }
+      - name: fetch embedded frontend
+        uses: actions/download-artifact@v4
+        with:
+          name: webui-dist
+          path: backend/webui/dist
+      - name: build
+        run: |
+          set -euo pipefail
+          VER="${{ needs.version.outputs.version }}"
+          mkdir -p dist
+          ( cd backend && CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} \
+              mise exec -- go build -trimpath \
+                -ldflags="-s -w -X muxpool2api/backend/internal/updater.Version=${VER}" \
+                -o "../dist/${{ matrix.asset }}" ./cmd/muxpool2api )
+          ls -lh "dist/${{ matrix.asset }}"
+      - name: smoke /health (linux-amd64)
+        if: matrix.smoke == true
+        run: |
+          set -euo pipefail
+          D="$(mktemp -d)"
+          mkdir -p "$D/accounts" "$D/usage"
+          "dist/${{ matrix.asset }}" --host 127.0.0.1 --port 18299 \
+            --accounts-dir "$D/accounts" --usage-dir "$D/usage" >"$D/log" 2>&1 &
+          PID=$!
+          ok=0
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null "http://127.0.0.1:18299/health"; then ok=1; break; fi
+            sleep 0.5
+          done
+          if [ "$ok" != 1 ]; then echo "::error::/health 冒烟失败"; cat "$D/log"; kill $PID 2>/dev/null || true; exit 1; fi
+          echo "smoke ok: /health 200"
+          kill $PID 2>/dev/null || true
+          wait $PID 2>/dev/null || true
+          rm -rf "$D"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          retention-days: 3
+
+  # ---- 5. OpenWrt .ipk（多架构，无需 SDK，Go 交叉编译） ------------------
+  openwrt-ipk:
+    name: openwrt ipk ${{ matrix.arch }}
+    needs: [version, frontend]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64,             goarch: amd64 }
+          - { arch: aarch64_cortex-a53, goarch: arm64 }
+          - { arch: arm_cortex-a7,      goarch: arm }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+        with: { cache: true }
+      - name: fetch embedded frontend
+        uses: actions/download-artifact@v4
+        with:
+          name: webui-dist
+          path: backend/webui/dist
+      - name: build ipk
+        env:
+          SOURCE_DATE_EPOCH: "1700000000"
+        run: |
+          set -euo pipefail
+          sh wrt/openwrt/build-ipk.sh --arch "${{ matrix.arch }}" --goarch "${{ matrix.goarch }}"
+          ls -lh wrt/ipk/*.ipk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipk-${{ matrix.arch }}
+          path: wrt/ipk/*.ipk
+          retention-days: 3
+
+  # ---- 6. 汇总产物 -> SHA256SUMS -> Draft Release ------------------------
+  release:
+    name: draft release
+    needs: [version, gate, build, openwrt-ipk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: gather assets
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: flatten + checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          # download-artifact 可能带子目录，拍平
+          find . -mindepth 2 -type f -exec mv -f {} . \;
+          find . -mindepth 1 -type d -empty -delete
+          find . -maxdepth 1 -type f ! -name 'muxpool2api-*' ! -name '*.ipk' -delete
+          ls -1 | grep -q . || { echo "::error::dist 下没有任何发布资产"; exit 1; }
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+      - name: create or update DRAFT release (never publish)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ needs.version.outputs.tag }}"
+          VER="${{ needs.version.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # 已存在：只允许更新草稿；已发布的 release 绝不改动
+            is_draft="$(gh release view "$TAG" --json isDraft -q .isDraft)"
+            if [ "$is_draft" != "true" ]; then
+              echo "::error::release $TAG 已发布，出于安全门禁拒绝修改"; exit 1
+            fi
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --draft \
+              --title "muxpool2api v$VER" \
+              --generate-notes
+          fi
+          echo "Draft release ready for $TAG — 请人工复核后再发布。"

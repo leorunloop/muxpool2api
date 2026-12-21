@@ -1,0 +1,16 @@
+[
+  {
+    "uid": "ca_01",
+    "nickname": "研发A",
+    "name": "codearts-u***",
+    "credits": { "remain": 812.5, "amount": 1000, "used": 187.5, "end_date": "2027-01-31", "package": "基础版" },
+    "checkin": { "ok": true, "points": 10 },
+    "expires_at": "2026-12-13T05:00:00",
+    "cooling": true,
+    "until": 1799999999,
+    "models": 42,
+    "proxy_slot": "sg-1",
+    "tasks_enabled": "1"
+  },
+  { "uid": "ca_02", "credits": { "remain": "-5", "amount": "1,000" }, "disabled": "false", "expires_at": "2020-01-01T00:00:00" }
+]

@@ -1,0 +1,52 @@
+/* 抽屉：右侧滑出的独立面板。挂载在 body 下，必须保持全局（不做 scoped）。 */
+@layer components {
+  .mp-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+    background: color-mix(in srgb, var(--text-strong) 30%, transparent);
+  }
+
+  .mp-drawer {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    max-width: 92vw;
+    height: 100%;
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border-default);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .mp-drawer-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mp-drawer-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+
+  .mp-drawer-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .mp-drawer-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    overflow: auto;
+    padding: 16px 18px;
+  }
+}

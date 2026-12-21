@@ -1,0 +1,4 @@
+[
+  { "uid": "wb_intl_01", "nickname": "国际站", "enabled": true, "product": "workbuddy", "credits": { "remain": 500, "size": 500, "used": 0 } },
+  { "uid": "wb_intl_02", "enabled": false, "enabled_reason": "refresh token 已失效", "credits": { "remain": "0", "size": 500, "used": "500" } }
+]

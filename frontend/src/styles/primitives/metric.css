@@ -1,0 +1,112 @@
+/* 指标条：一行 4 格，可切 2 格；两种排布——
+   · 默认（卡片式）：每格自带间距，用于 agents / media 的 kpi 卡
+   · .is-cell（分隔线式）：格与格之间用左细线，用于 accounts 汇总条 */
+@layer components {
+  .mp-metrics {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mp-metrics.is-flush {
+    gap: 0;
+  }
+
+  .mp-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 13px 16px;
+  }
+
+  .mp-metric.is-cell {
+    gap: 0;
+    padding: 13px 18px;
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .mp-metric.is-cell:first-child {
+    border-left: 0;
+  }
+
+  .mp-metric-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .mp-metric-ic {
+    flex-shrink: 0;
+    color: var(--text-faint);
+  }
+
+  .mp-metric-value {
+    overflow: hidden;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mp-metric.is-cell .mp-metric-value {
+    margin-top: 4px;
+    overflow: visible;
+    letter-spacing: -0.025em;
+    text-overflow: clip;
+  }
+
+  .mp-metric-value.is-sm {
+    font-size: 17px;
+  }
+
+  .mp-metric-value.is-tight {
+    line-height: 1.15;
+  }
+
+  .mp-metric-value.is-live {
+    color: var(--emerald);
+  }
+
+  .mp-metric-value.is-off {
+    color: var(--text-muted);
+  }
+
+  .mp-metric-value.is-warn {
+    color: var(--amber);
+  }
+
+  .mp-metric-value.is-faint {
+    color: var(--text-faint);
+  }
+
+  .mp-metric-unit {
+    margin-left: 4px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+
+  .mp-metric-sub {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-faint);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mp-metric.is-cell .mp-metric-sub {
+    margin-top: 4px;
+  }
+}

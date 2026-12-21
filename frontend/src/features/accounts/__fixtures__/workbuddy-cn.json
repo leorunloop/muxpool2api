@@ -1,0 +1,35 @@
+[
+  {
+    "uid": "wb_cn_01",
+    "nickname": "一号工作台",
+    "realm": "cn",
+    "enabled": true,
+    "product": "cli",
+    "source": "oauth",
+    "updatedAt": "1700000000",
+    "credits": {
+      "remain": 750.5,
+      "size": 1000,
+      "used": 249.5,
+      "packages": [{ "title": "基础套餐", "limit": 1000, "used": 249.5, "remain": 750.5, "expire_at": "1700000000" }]
+    },
+    "checkin": { "today_checked_in": false, "streak_days": 3 },
+    "tier": { "package": "pro" }
+  },
+  {
+    "uid": 42,
+    "nickname": null,
+    "enabled": "yes",
+    "credits": { "remain": "300", "size": "1000", "used": "700" },
+    "proxySlot": "sg-1",
+    "cooldownFor": "-30",
+    "domain": "dirty.example.com"
+  },
+  {
+    "uid": "wb_cn_03",
+    "nickname": "临期账号",
+    "enabled": true,
+    "credits": { "remain": 0, "size": 500, "used": 500, "earliest_expiring": { "expire_at": "1577836800" } },
+    "expiresAt": "1577836800"
+  }
+]

@@ -1,0 +1,44 @@
+/* 徽标：11px 行内标签，用于状态与计数。 */
+@layer components {
+  .mp-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--bg-badge);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .mp-badge.is-ok {
+    background: color-mix(in srgb, var(--emerald) 12%, transparent);
+    color: var(--emerald);
+  }
+
+  .mp-badge.is-warn {
+    background: color-mix(in srgb, var(--amber) 14%, transparent);
+    color: var(--amber);
+  }
+
+  .mp-badge.is-danger {
+    background: color-mix(in srgb, var(--red) 12%, transparent);
+    color: var(--red);
+  }
+
+  .mp-badge.is-muted {
+    background: transparent;
+    color: var(--text-faint);
+  }
+
+  .mp-badge.is-outline {
+    height: 16px;
+    background: var(--bg-effort);
+    color: var(--text-secondary);
+  }
+}

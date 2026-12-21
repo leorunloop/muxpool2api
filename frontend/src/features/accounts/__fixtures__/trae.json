@@ -1,0 +1,5 @@
+[
+  { "uid": "trae_01", "nickname": "Trae A", "status": "ready", "enabled": true, "quota_remain": 120, "quota_limit": 500, "quota_used": "380", "quota_expire_at": 1799999999, "expires_at": 1799999999, "plan": "pro" },
+  { "uid": "trae_02", "status": "cooldown", "cooldown_left": "60", "quota_expire_at": "1577836800", "expires_at": "1577836800" },
+  { "uid": "trae_03", "status": "no_token", "quota_expire_at": null, "expires_at": null }
+]

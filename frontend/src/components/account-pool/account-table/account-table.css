@@ -1,0 +1,726 @@
+/** 从 SFC 抽出的样式：保留 scoped 语义，仅把大块样式移出模板文件。 */
+.ap-table-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ap-table-root {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.ap-table-root tbody td {
+  padding: 6.5px 10px;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: background 0.1s ease;
+}
+
+.ap-table-root tbody tr {
+  cursor: pointer;
+}
+
+.ap-table-root tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ap-table-root tbody tr:hover td,
+.ap-table-root tbody tr.is-inspecting td {
+  background: var(--bg-row-hover);
+}
+
+.ap-table-root tbody tr.row-selected td {
+  background: color-mix(in srgb, var(--accent-ink) 4%, var(--bg-surface));
+}
+
+.ap-table-root tbody tr.row-cool td {
+  background: color-mix(in srgb, var(--amber) 6%, var(--bg-surface));
+}
+
+.ap-table-root tbody tr.row-cool:hover td {
+  background: color-mix(in srgb, var(--amber) 11%, var(--bg-surface));
+}
+
+.ap-table-root tbody tr.row-expired td {
+  background: var(--red-row);
+}
+
+.ap-table-root tbody tr.row-expired:hover td {
+  background: var(--red-row-hover);
+}
+
+/* Account Cell */
+.ap-account-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ap-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+}
+
+/* 头像底色统一由语义令牌派生：蓝/靛取正文色淡染，暖色取 emerald/amber/red 淡染 */
+.ap-avatar[data-tone='blue'],
+.ap-avatar[data-tone='indigo'] {
+  background: color-mix(in srgb, var(--text-primary) 7%, var(--bg-surface)); color: var(--text-primary);
+}
+
+.ap-avatar[data-tone='emerald'] {
+  background: color-mix(in srgb, var(--emerald) 12%, var(--bg-surface)); color: var(--emerald);
+}
+
+.ap-avatar[data-tone='amber'] {
+  background: color-mix(in srgb, var(--amber) 12%, var(--bg-surface)); color: var(--amber);
+}
+
+.ap-avatar[data-tone='rose'] {
+  background: color-mix(in srgb, var(--red) 12%, var(--bg-surface)); color: var(--red);
+}
+
+.ap-avatar[data-tone='slate'] {
+  background: var(--bg-sunken); color: var(--text-secondary);
+}
+
+.ap-account-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-account-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ap-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.ap-note-tag {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 5px;
+  height: 15.5px;
+  line-height: 15.5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--bg-effort);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ap-note-tag:hover {
+  background: var(--bg-active-pill);
+  color: var(--text-strong);
+}
+
+.ap-deny-tag {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 5px;
+  height: 15.5px;
+  line-height: 15.5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--amber) 14%, var(--bg-surface));
+  color: var(--amber);
+}
+
+.ap-test-tag-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ap-test-tag {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 5px;
+  height: 15.5px;
+  line-height: 15.5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ap-test-tag.is-ok {
+  background: color-mix(in srgb, var(--emerald) 14%, var(--bg-surface));
+  color: var(--emerald);
+}
+
+.ap-test-tag.is-fail {
+  background: color-mix(in srgb, var(--red) 14%, var(--bg-surface));
+  color: var(--red);
+  cursor: pointer;
+}
+
+.ap-test-tag.is-fail:hover {
+  background: color-mix(in srgb, var(--red) 22%, var(--bg-surface));
+}
+
+:global(.ap-test-card) {
+  position: fixed;
+  z-index: 9999;
+  width: 340px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-popover);
+  text-align: left;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:global(.ap-test-card-head) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+:global(.ap-test-card-head button) {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+:global(.ap-test-card-head button:hover:not(:disabled)) {
+  background: var(--bg-hover);
+}
+
+:global(.ap-test-card-meta) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+:global(.ap-test-card-summary) {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-strong);
+  word-break: break-word;
+}
+
+:global(.ap-test-card-raw) {
+  margin: 0;
+  max-height: 92px;
+  overflow-y: auto;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.ap-account-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.22;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.ap-account-id {
+  color: var(--text-faint);
+}
+
+.ap-subline {
+  display: block;
+  margin-top: 1.5px;
+  font-size: 11px;
+  line-height: 1.22;
+  color: var(--text-faint);
+}
+
+/* Status Pill + Fixed Cooldown Hover Card */
+.ap-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 6.5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  width: fit-content;
+  background: var(--bg-effort);
+  color: var(--text-muted);
+}
+
+/* 状态胶囊同样用令牌淡染；dark 下 --emerald/--amber/--red 自带高亮值，无需单独覆盖 */
+.ap-pill[data-tone='ok'] {
+  background: color-mix(in srgb, var(--emerald) 13%, var(--bg-surface)); color: var(--emerald);
+}
+
+.ap-pill[data-tone='warn'] {
+  background: color-mix(in srgb, var(--amber) 13%, var(--bg-surface)); color: var(--amber);
+}
+
+.ap-pill[data-tone='danger'] {
+  background: color-mix(in srgb, var(--red) 13%, var(--bg-surface)); color: var(--red);
+}
+
+.ap-pill[data-tone='info'] {
+  background: color-mix(in srgb, var(--text-primary) 7%, var(--bg-surface)); color: var(--text-primary);
+}
+
+.ap-pill-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.ap-pill[data-tone='muted'] .ap-pill-dot {
+  background: transparent;
+  border: 1.5px solid currentColor;
+}
+
+.ap-cool-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ap-cool-trigger {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: background 0.12s, opacity 0.12s;
+}
+
+.ap-cool-trigger:hover {
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  opacity: 1;
+}
+
+.ap-cool-card {
+  display: none;
+  position: fixed;
+  z-index: var(--z-popover);
+  min-width: 248px;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-popover);
+  text-align: left;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ap-cool-card.is-open {
+  display: flex;
+}
+
+.ap-cool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ap-cool-head button {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--amber);
+  cursor: pointer;
+}
+
+.ap-cool-head button:hover {
+  background: color-mix(in srgb, var(--amber) 14%, var(--bg-surface));
+}
+
+.ap-cool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ap-cool-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--amber) 8%, var(--bg-subtle));
+  border: 1px solid color-mix(in srgb, var(--amber) 18%, var(--border-subtle));
+}
+
+.ap-cool-model {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.ap-cool-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Quota */
+.ap-quota-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.ap-quota-main strong {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.ap-quota-limit {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.ap-quota-track {
+  width: 152px;
+  height: 2.5px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.ap-quota-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--emerald);
+}
+
+.ap-quota-track i[data-tone='amber'] {
+  background: var(--amber);
+}
+
+.ap-quota-track i[data-tone='red'] {
+  background: var(--red);
+}
+
+/* Expiry */
+.ap-expiry-main {
+  font-size: 12px;
+  line-height: 1.22;
+  color: var(--text-secondary);
+}
+
+.ap-expiry-main[data-tone='warn'] {
+  color: var(--amber); font-weight: 500;
+}
+
+.ap-expiry-main[data-tone='danger'] {
+  color: var(--red); font-weight: 500;
+}
+
+.ap-expiry-main[data-tone='muted'] {
+  color: var(--text-secondary);
+}
+
+/* Checkin */
+.ap-checkin-cell {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 6px;
+  margin: -3px -6px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.ap-checkin-cell:hover {
+  background: var(--bg-hover);
+}
+
+.ap-checkin-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.25;
+}
+
+.ap-act-ic {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-checkin-ok {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ap-checkin-idle,
+.ap-dash {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* Usage */
+.ap-usage-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.22;
+}
+
+.ap-usage-main strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ap-unit {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Scheduler */
+.ap-sched-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.22;
+  color: var(--text-primary);
+}
+
+.ap-weight {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--bg-effort);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ap-empty {
+  display: block;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* Sticky Left Checkbox & Sticky Right Operations (Opaque Backgrounds) */
+.ap-table-root td.ap-chk {
+  position: sticky;
+  left: 0;
+  width: 40px;
+  min-width: 40px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  z-index: 4;
+  box-shadow: var(--shadow-sticky-left);
+}
+
+.ap-table-root td.ap-ops-cell {
+  position: sticky;
+  right: 0;
+  width: 274px;
+  padding-left: 10px;
+  padding-right: 14px;
+  text-align: right;
+  z-index: 4;
+  box-shadow: var(--shadow-sticky-right);
+}
+
+.ap-updated { color: var(--text-muted); font-size: 11px; }
+
+.ap-check {
+  width: 13.5px;
+  height: 13.5px;
+  accent-color: var(--accent-ink);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+
+/* Unified 28px Mac-Native Segmented Action Bar */
+.ap-ops {
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.ap-table-root tbody tr:hover .ap-ops,
+.ap-table-root tbody tr.is-inspecting .ap-ops {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.ap-op {
+  height: 100%;
+  padding: 0 8.5px;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+
+.ap-op svg {
+  color: var(--text-faint);
+  flex-shrink: 0;
+  transition: color 0.12s;
+}
+
+.ap-op:last-child {
+  border-right: 0;
+}
+
+.ap-op:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+
+.ap-op:hover:not(:disabled) svg {
+  color: var(--text-primary);
+}
+
+.ap-op:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ap-op-enable {
+  color: var(--emerald);
+  background: color-mix(in srgb, var(--emerald) 7%, var(--bg-surface));
+}
+
+.ap-op-enable svg {
+  color: var(--emerald);
+}
+
+.ap-op-enable:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--emerald) 14%, var(--bg-surface));
+  color: var(--emerald);
+}
+
+.ap-op-off:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--amber) 10%, var(--bg-surface));
+  color: var(--amber);
+}
+
+.ap-op-off:hover:not(:disabled) svg {
+  color: var(--amber);
+}
+
+.ap-op-more {
+  width: 28px;
+  padding: 0;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.ap-op-more.is-open,
+.ap-op-more:hover:not(:disabled) {
+  background: var(--bg-active-pill);
+  color: var(--text-strong);
+}
+
+/* 列宽锚点：表头在 head 组件中已私有声明；这里的 td 规则同时满足各视图模式的列对齐。 */
+.ap-table-root td.ap-account { min-width: 210px; }
+.ap-table-root td.ap-status { width: 116px; }
+.ap-table-root td.ap-quota { width: 176px; }
+.ap-table-root td.ap-expiry { width: 112px; }
+.ap-table-root td.ap-checkin { width: 106px; }
+.ap-table-root td.ap-sched { min-width: 118px; }
+.ap-table-root td.ap-usage { width: 152px; }
+
+/* 统一表头与单元格左右内边距为 10px，消除排序列与普通列的基准线偏移。 */
+.ap-table-root :deep(.mp-table thead th) { padding: 7px 10px; }
+.ap-table-root :deep(.mp-table thead th.mp-table-sort) { padding: 0; }
+.ap-table-root :deep(.mp-table .mp-table-sort-btn) { padding: 7px 10px; }
+
+/* 等价于重构前的自动布局：account 列有内容驱动的最小宽度，压缩其余列而非截断名称。 */
+.ap-table-root :deep(.mp-table) { table-layout: auto; }

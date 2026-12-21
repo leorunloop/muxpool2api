@@ -1,0 +1,217 @@
+/* 表格：真表格视觉参数（DataTable 统一走这里）。 */
+@layer components {
+  .mp-table-scroll {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .mp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .mp-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 7px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-default);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-faint);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .mp-table thead th.is-num {
+    text-align: right;
+  }
+
+  .mp-table tbody td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-secondary);
+    vertical-align: middle;
+  }
+
+  .mp-table tbody tr:hover {
+    background: var(--bg-row-hover);
+  }
+
+  .mp-table tbody tr.is-muted td {
+    opacity: 0.68;
+  }
+
+  .mp-table tbody tr.is-muted td.is-ops {
+    opacity: 1;
+  }
+
+  /* ---- 密度 ---- */
+  .mp-table.is-compact thead th {
+    padding: 5px 10px;
+  }
+
+  .mp-table.is-compact thead th.mp-table-sort {
+    padding: 0;
+  }
+
+  .mp-table.is-compact .mp-table-sort-btn {
+    padding: 5px 10px;
+  }
+
+  .mp-table.is-compact tbody td {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  /* ---- 可排序表头（DataTableSortTh）：文字与图标强制同行 ---- */
+  .mp-table thead th.mp-table-sort {
+    padding: 0;
+  }
+
+  .mp-table-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    padding: 7px 12px;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mp-table-sort-btn:hover {
+    color: var(--text-secondary);
+  }
+
+  .mp-table-sort.is-num .mp-table-sort-btn {
+    justify-content: flex-end;
+  }
+
+  .mp-table-sort.is-active .mp-table-sort-btn {
+    color: var(--text-strong);
+  }
+
+  .mp-sort-icon {
+    width: 10px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ---- 单元格原子 ---- */
+  .mp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mp-status-dot {
+    width: 5.5px;
+    height: 5.5px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: currentcolor;
+  }
+
+  .mp-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .mp-time {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .mp-pill {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 100%;
+    padding: 1px 6px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: 1px;
+  }
+
+  .mp-cell-ellipsis {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mp-table-scroll.is-state {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mp-table-state {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 16px;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .mp-table-state.is-fill {
+    min-height: 120px;
+  }
+
+  .mp-table-state.is-error {
+    color: var(--red);
+  }
+
+  .mp-cell-task {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 0;
+  }
+
+  .mp-cell-task-name {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-strong);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mp-cell-task-id {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

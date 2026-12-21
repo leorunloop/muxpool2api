@@ -1,0 +1,16 @@
+[
+  {
+    "uid": "qw_01",
+    "nickname": "曲奇A",
+    "disabled": false,
+    "expired": false,
+    "cooling": false,
+    "expires_at": "2026-12-15 08:00",
+    "credits": { "remain": "2140.5", "limited": 2000, "permanent": 140.5, "subscription": true },
+    "checkin": { "ok": "true", "date": "2026-12-12" },
+    "has_access_token": true,
+    "api_key_masked": "sk-abc-9f2e"
+  },
+  { "uid": "qw_02", "username": "dirty", "disabled": "0", "expires_at": "2020-01-01 00:00", "credits": { "remain": null } },
+  { "uid": "qw_03", "cooling": true, "expires_at": "", "credits": { "limited": "1000", "permanent": null } }
+]
