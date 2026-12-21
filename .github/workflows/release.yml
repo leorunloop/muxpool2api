@@ -111,8 +111,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { runner: macos-14,        goos: darwin,  goarch: arm64, asset: muxpool2api-darwin-arm64 }
-          - { runner: macos-14,        goos: darwin,  goarch: amd64, asset: muxpool2api-darwin-amd64 }
+          - { runner: ubuntu-latest,   goos: darwin,  goarch: arm64, asset: muxpool2api-darwin-arm64 }
+          - { runner: ubuntu-latest,   goos: darwin,  goarch: amd64, asset: muxpool2api-darwin-amd64 }
           - { runner: ubuntu-latest,   goos: linux,   goarch: amd64, asset: muxpool2api-linux-amd64, smoke: true }
           - { runner: ubuntu-latest,   goos: linux,   goarch: arm64, asset: muxpool2api-linux-arm64 }
           - { runner: ubuntu-latest,   goos: windows, goarch: amd64, asset: muxpool2api-windows-amd64.exe }
